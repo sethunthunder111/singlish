@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>singlish: type Sinhala with English letters</title>
+    <meta name="description" content="One TypeScript function that turns Singlish into Sinhala Unicode, with a page to type in." />
+    <meta property="og:title" content="Type Sinhala with English letters" />
+    <meta property="og:image" content="https://sethunthunder111.github.io/singlish/preview.png" />
+    <link rel="icon" href="data:," />
+    
+  <link rel="stylesheet" crossorigin href="./index.css"><script type="module" crossorigin src="./index.js"></script></head>
+  <body>
+    <div class="type">
+      <header>
+        <strong>singlish</strong>
+        <nav>
+          <a href="./demo.html">Demo</a>
+          <a href="https://github.com/sethunthunder111/singlish">GitHub</a>
+        </nav>
+      </header>
+      <h1>Type Sinhala with English letters</h1>
+      <output id="word" for="typed" lang="si">කොහොමද</output>
+      <input id="typed" value="kohomadha" aria-label="Type Singlish here" maxlength="60" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
+      <ol id="steps" aria-hidden="true"></ol>
+    </div>
+
+    <main>
+      <section>
+        <h2>One function</h2>
+        <div>
+          <pre><code>import { convert } from "./convert.ts";
+
+convert("kohomadha"); // <span lang="si">කොහොමද</span></code></pre>
+          <p>
+            Text in, text out. It remembers nothing between calls, so when someone types, deletes or edits
+            the middle of a word, you call it again with the whole text.
+          </p>
+          <p>
+            The converter is a single TypeScript file with no dependencies. Copy <code>src/convert.ts</code>
+            into your project. To change what a key types, edit the table at the top.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>The keys</h2>
+        <div>
+          <dl id="rules"></dl>
+          <p>The <a href="./demo.html">demo</a> has every key, and lets you mix in English with Ctrl+E.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Where it comes from</h2>
+        <div>
+          <p>
+            The typing rules follow
+            <a href="https://www.easysinhalaunicode.com/">Easy Sinhala Unicode</a>, so if you already type
+            there, your habits work here. This is a separate project, written from scratch and not connected
+            to that site. The tests compare the two, and list the few joined letters where this one differs
+            on purpose.
+          </p>
+          <p>
+            It is open source under the MIT license. The code is on
+            <a href="https://github.com/sethunthunder111/singlish">GitHub</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+    
+  </body>
+</html>

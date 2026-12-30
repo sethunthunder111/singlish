@@ -1,4 +1,5 @@
-import page from "../index.html";
+import demo from "../demo.html";
+import home from "../index.html";
 import { convert } from "./convert.ts";
 
 const server = Bun.serve({
@@ -6,7 +7,8 @@ const server = Bun.serve({
   maxRequestBodySize: 1024 * 1024,
   development: process.env.NODE_ENV !== "production",
   routes: {
-    "/": page,
+    "/": home,
+    "/demo.html": demo,
     // Same shape as the original's API: POST a form field called "data".
     "/api/convert": {
       POST: async (request) => {

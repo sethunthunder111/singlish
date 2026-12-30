@@ -1,16 +1,39 @@
 {
-  "name": "singlish",
+  "name": "singlish-ts",
   "version": "0.1.0",
-  "private": true,
+  "description": "Convert Singlish (Sinhala typed with English letters) to Sinhala Unicode.",
+  "keywords": [
+    "sinhala",
+    "singlish",
+    "unicode",
+    "transliteration",
+    "sri-lanka"
+  ],
+  "license": "MIT",
+  "author": "Sethun",
+  "homepage": "https://sethunthunder111.github.io/singlish/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sethunthunder111/singlish.git"
+  },
   "type": "module",
-  "exports": "./src/convert.ts",
+  "sideEffects": false,
+  "exports": {
+    "types": "./dist/convert.d.ts",
+    "default": "./dist/convert.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "bun --hot src/server.ts",
     "test": "bun test",
     "check": "tsc",
-    "build": "bun build index.html --outdir dist --minify"
+    "site": "bun build index.html demo.html --outdir docs --minify --entry-naming [name].[ext] --asset-naming [name].[ext] --chunk-naming [name].[ext]",
+    "prepack": "tsc -p tsconfig.package.json"
   },
   "devDependencies": {
+    "@fontsource/abhaya-libre": "^6.0.1",
     "@types/bun": "^1.3.0",
     "typescript": "^5.9.0"
   }

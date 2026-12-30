@@ -1,0 +1,27 @@
+/* Colors and fonts shared by both pages. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f1f1f2, #181818);
+  --paper: light-dark(#fcfcfd, #222223);
+  --key: light-dark(#e4e4e6, #2e2e30);
+  --line: light-dark(#d3d3d7, #3b3b3e);
+  --ink: light-dark(#222021, #ededee);
+  --quiet: light-dark(#626167, #a2a1a7);
+  --accent: light-dark(#8f2f17, #f0a07c);
+  --sinhala: "Noto Sans Sinhala", "Nirmala UI", "Sinhala Sangam MN", "Iskoola Pota", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, var(--sinhala);
+}
+
+[lang="si"] {
+  font-family: var(--sinhala);
+}

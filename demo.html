@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>singlish demo</title>
+    <meta name="description" content="Type Sinhala with English letters. Everything is converted in your browser." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/demo.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><a href="./">singlish</a></h1>
+        <button id="language" type="button"><span></span><kbd>Ctrl+E</kbd></button>
+      </header>
+
+      <div class="panes">
+        <section>
+          <div class="bar">
+            <label for="input">Singlish</label>
+            <button id="clear" type="button">Clear</button>
+          </div>
+          <textarea id="input" placeholder="aayuboovan" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" autofocus></textarea>
+        </section>
+        <section>
+          <div class="bar">
+            <label for="output" lang="si">සිංහල</label>
+            <button id="copy" type="button">Copy</button>
+          </div>
+          <textarea id="output" lang="si" placeholder="ආයුබෝවන්" readonly></textarea>
+        </section>
+      </div>
+
+      <p class="note">Your text is converted in this browser and saved only here.</p>
+
+      <h2>Vowels</h2>
+      <div class="keys" id="vowels"></div>
+      <h2>Letters</h2>
+      <div class="keys" id="letters"></div>
+      <h2>Joined and special</h2>
+      <div class="keys" id="special"></div>
+    </main>
+    <script type="module" src="./src/demo.ts"></script>
+  </body>
+</html>

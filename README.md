@@ -11,7 +11,7 @@ The typing rules follow [Easy Sinhala Unicode](https://www.easysinhalaunicode.co
 ## Use it in code
 
 ```sh
-bun add github:sethunthunder111/singlish
+bun add singlish-ts
 ```
 
 ```ts

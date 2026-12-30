@@ -1,0 +1,192 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f3f0, #191817);
+  --paper: light-dark(#fdfcfa, #232220);
+  --key: light-dark(#e9e7e2, #2f2d2a);
+  --line: light-dark(#dad7d0, #3b3935);
+  --ink: light-dark(#23211e, #eceae5);
+  --quiet: light-dark(#68645c, #a39e94);
+  --accent: light-dark(#9a3412, #f0a07c);
+  --sinhala: "Noto Sans Sinhala", "Nirmala UI", "Sinhala Sangam MN", "Iskoola Pota", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, var(--sinhala);
+}
+
+[lang="si"] {
+  font-family: var(--sinhala);
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+header,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 28px 0 8px;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#language,
+.bar button {
+  min-height: 40px;
+  padding: 0 8px;
+  margin-right: -8px;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+#language kbd {
+  margin-left: 6px;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+section + section {
+  border-left: 1px solid var(--line);
+}
+
+.bar {
+  padding: 4px 20px 0;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  height: 42vh;
+  min-height: 200px;
+  padding: 8px 20px 20px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: var(--ink);
+  caret-color: var(--accent);
+  font: 19px/1.65 system-ui, var(--sinhala);
+}
+
+#output {
+  font-size: 21px;
+}
+
+::placeholder {
+  color: var(--quiet);
+  opacity: 0.6;
+}
+
+.panes:focus-within {
+  border-color: var(--quiet);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keys button {
+  display: grid;
+  justify-items: center;
+  min-width: 52px;
+  padding: 6px 8px 5px;
+  background: var(--key);
+}
+
+.keys button:hover {
+  background: var(--line);
+}
+
+.keys span {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+kbd {
+  color: var(--quiet);
+  font: 13px/1.3 ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 700px) {
+  #language kbd {
+    display: none;
+  }
+
+  main {
+    padding: 12px 16px 40px;
+  }
+
+  .panes {
+    grid-template-columns: 1fr;
+    margin-top: 8px;
+  }
+
+  section + section {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .bar {
+    padding: 0 16px;
+  }
+
+  textarea {
+    height: 24vh;
+    min-height: 130px;
+    padding: 0 16px 12px;
+  }
+}

@@ -11,7 +11,7 @@ The typing rules follow [Easy Sinhala Unicode](https://www.easysinhalaunicode.co
 ## Use it in code
 
 ```sh
-bun add singlish-ts
+bun add github:sethunthunder111/singlish
 ```
 
 ```ts
@@ -19,7 +19,7 @@ import { convert } from "singlish-ts";
 convert("kohomadha?"); // කොහොමද?
 ```
 
-If `bun add` can't find it, the first version isn't out yet. Copy [`src/convert.ts`](src/convert.ts) into your project instead: that one file is the whole package, with no dependencies.
+Or copy [`src/convert.ts`](src/convert.ts) into your project: that one file is the whole package, with no dependencies.
 
 `convert` is a pure function. For live typing, call it again with the whole text on every change.
 
@@ -32,7 +32,7 @@ bun install
 bun dev        # both pages on http://localhost:3000, reloads as you edit
 bun test
 bun check      # types
-bun site       # rebuilds docs/, the folder GitHub Pages serves
+bun run build  # rebuilds dist/ (the package) and docs/ (the website), commit both
 ```
 
 While `bun dev` is running there is also an endpoint, shaped like the original's:

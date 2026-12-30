@@ -29,7 +29,7 @@
     "dev": "bun --hot src/server.ts",
     "test": "bun test",
     "check": "tsc",
-    "site": "bun build index.html demo.html --outdir docs --minify --entry-naming [name].[ext] --asset-naming [name].[ext] --chunk-naming [name].[ext]",
+    "build": "tsc -p tsconfig.package.json && bun build index.html demo.html --outdir docs --minify --entry-naming [name].[ext] --asset-naming [name].[ext] --chunk-naming [name].[ext]",
     "prepack": "tsc -p tsconfig.package.json"
   },
   "devDependencies": {
